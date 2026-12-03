@@ -10,6 +10,8 @@
 #
 # $content-hash-v1$:mlASt2M64Fm0FnXsUziktXyyP2S5pp270dEw5kfQ7gM$
 #########################################
+DOMAIN,oauth2.googleapis.com
+DOMAIN,accounts.google.com
 DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
 DOMAIN-SUFFIX,g.ai
 DOMAIN-SUFFIX,x.ai
