@@ -56,113 +56,63 @@ jobs:
           from pathlib import Path
 
           path = Path("rules/ai.list")
-          upstream = [line.strip() for line in path.read_text(encoding="utf-8-sig").splitlines()
-                      if line.strip() and not line.lstrip().startswith(("#", ";"))]
+          header = [
+              "# AI domain rules grouped by service. Upstream rules are categorized where identified.",
+              "# Unknown upstream entries are kept in the final section.",
+          ]
+          source = [line.strip() for line in path.read_text(encoding="utf-8-sig").splitlines()
+                    if line.strip() and not line.lstrip().startswith(("#", ";"))]
+          local = ["DOMAIN,oauth2.googleapis.com", "DOMAIN,accounts.google.com"]
 
-          categories = {
-              "Google AI：Gemini、Antigravity、NotebookLM、AI Studio、Jules 与登录认证": [
-                  "oauth2.googleapis.com", "accounts.google.com", "ai.google.dev", "jules.google.com",
-                  "antigravity.google", "antigravity-unleash.goog", "aida.googleapis.com", "aicode.googleapis.com",
-                  "aisandbox-pa.googleapis.com", "robinfrontend-pa.googleapis.com", "alkalicore-pa.clients6.google.com",
-                  "daily-cloudcode-pa.googleapis.com", "daily-cloudcode-pa.sandbox.googleapis.com",
-              ],
-              "OpenAI：ChatGPT、API、Sora 与静态资源": [],
-              "Anthropic：Claude": [],
-              "xAI：Grok": [],
-              "Perplexity": [],
-              "OpenRouter 与 Groq 模型服务": [],
-              "AI 开发平台、模型工具与代码助手": [],
-          }
-          suffix_categories = {
-              "Google AI：Gemini、Antigravity、NotebookLM、AI Studio、Jules 与登录认证": [
-                  "gemini.google", "gemini.google.com", "bard.google.com", "deepmind.com", "deepmind.google",
-                  "notebooklm.google", "notebooklm.google.com", "aistudio.google.com", "generativeai.google",
-                  "makersuite.google.com", "geller-pa.googleapis.com", "cloudcode-pa.googleapis.com",
-                  "generativelanguage.googleapis.com", "proactivebackend-pa.googleapis.com",
-              ],
-              "OpenAI：ChatGPT、API、Sora 与静态资源": ["ai.com", "chat.com", "chatgpt.com", "chatgpt.site", "oaistatic.com", "sora.com"],
-              "Anthropic：Claude": ["anthropic.com", "claude.ai", "claude.com"],
-              "xAI：Grok": ["x.ai", "grok.com"],
-              "Perplexity": ["perplexity.ai"],
-              "OpenRouter 与 Groq 模型服务": ["groq.com"],
-              "AI 开发平台、模型工具与代码助手": [
-                  "g.ai", "dify.ai", "poe.com", "jasper.ai", "openart.ai", "clipdrop.co", "opencode.ai",
-                  "cursor.sh", "anthropic.com",
-              ],
-          }
-          exact_categories = {
-              "Google AI：Gemini、Antigravity、NotebookLM、AI Studio、Jules 与登录认证": [
-                  "7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe", "ai.google.dev", "jules.google.com",
-                  "antigravity.google", "antigravity-unleash.goog", "aida.googleapis.com", "aicode.googleapis.com",
-                  "aisandbox-pa.googleapis.com", "robinfrontend-pa.googleapis.com", "alkalicore-pa.clients6.google.com",
-                  "daily-cloudcode-pa.googleapis.com", "daily-cloudcode-pa.sandbox.googleapis.com",
-                  "accounts.google.com", "oauth2.googleapis.com", "api.github.com", "api.jetbrains.ai", "cloud.zed.dev",
-                  "server.codeium.com", "gateway.ai.cloudflare.com", "bridge.claudeusercontent.com",
-                  "server.self-serve.windsurf.com", "robinfrontend-pa.googleapis.com", "daily-cloudcode-pa.googleapis.com",
-              ],
-              "OpenAI：ChatGPT、API、Sora 与静态资源": [],
-              "Anthropic：Claude": ["claude.site", "bridge.claudeusercontent.com"],
-              "xAI：Grok": [],
-              "Perplexity": [],
-              "OpenRouter 与 Groq 模型服务": ["openrouter.ai"],
-              "AI 开发平台、模型工具与代码助手": [
-                  "7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe", "api.github.com", "api.jetbrains.ai", "cloud.zed.dev",
-                  "server.codeium.com", "gateway.ai.cloudflare.com", "bridge.claudeusercontent.com", "server.self-serve.windsurf.com",
-              ],
-          }
-          keywords = {
-              "openai": "OpenAI：ChatGPT、API、Sora 与静态资源",
-              "alkalimakersuite-pa.clients6.google.com": "Google AI：Gemini、Antigravity、NotebookLM、AI Studio、Jules 与登录认证",
-          }
-          url_regex = r"https://www\\.google\\.com/.*continue=https://gemini\\.google\\.com.+"
-          lines = ["# AI domain rules, grouped by service. Upstream entries are retained; local additions are marked."]
-          seen = set()
-          for label, domains in categories.items():
-              lines.append(f"# {label}")
-              entries = []
-              for domain in domains:
-                  entries.append(f"DOMAIN,{domain}")
-              for domain in suffix_categories[label]:
-                  entries.append(f"DOMAIN-SUFFIX,{domain}")
-              for domain in exact_categories[label]:
-                  if domain not in domains:
-                      entries.append(f"DOMAIN,{domain}")
-              if label == "Google AI：Gemini、Antigravity、NotebookLM、AI Studio、Jules 与登录认证":
-                  entries.append("DOMAIN-KEYWORD,alkalimakersuite-pa.clients6.google.com")
-                  entries.append(url_regex)
-              for entry in entries + upstream:
-                  if entry not in seen and _matches(entry, label, categories, suffix_categories, exact_categories, keywords, url_regex):
-                      lines.append(entry)
-                      seen.add(entry)
-              lines.append("")
-          # Any upstream domains that are not known to a category remain under a clearly labeled section.
-          lines.extend(["# Other upstream AI service domains"])
-          for entry in upstream:
-              if entry not in seen:
-                  lines.append(entry)
-                  seen.add(entry)
-          # Keep local Google OAuth entries if an upstream change omits them.
-          for entry in ("DOMAIN,oauth2.googleapis.com", "DOMAIN,accounts.google.com"):
-              if entry not in seen:
-                  lines.extend(["", "# Local Google OAuth additions", entry])
-                  seen.add(entry)
-          path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+          groups = [
+              ("Google AI：Gemini、Antigravity、NotebookLM、AI Studio、Jules 与 Google 登录认证", [
+                  "DOMAIN,ai.google.dev", "DOMAIN,jules.google.com", "DOMAIN,antigravity.google",
+                  "DOMAIN,antigravity-unleash.goog", "DOMAIN,aida.googleapis.com", "DOMAIN,aicode.googleapis.com",
+                  "DOMAIN,aisandbox-pa.googleapis.com", "DOMAIN,robinfrontend-pa.googleapis.com",
+                  "DOMAIN,alkalicore-pa.clients6.google.com", "DOMAIN,daily-cloudcode-pa.googleapis.com",
+                  "DOMAIN,daily-cloudcode-pa.sandbox.googleapis.com", "DOMAIN,oauth2.googleapis.com",
+                  "DOMAIN,accounts.google.com", "DOMAIN-KEYWORD,alkalimakersuite-pa.clients6.google.com",
+                  "DOMAIN-SUFFIX,gemini.google", "DOMAIN-SUFFIX,gemini.google.com", "DOMAIN-SUFFIX,bard.google.com",
+                  "DOMAIN-SUFFIX,deepmind.com", "DOMAIN-SUFFIX,deepmind.google", "DOMAIN-SUFFIX,notebooklm.google",
+                  "DOMAIN-SUFFIX,notebooklm.google.com", "DOMAIN-SUFFIX,aistudio.google.com",
+                  "DOMAIN-SUFFIX,generativeai.google", "DOMAIN-SUFFIX,makersuite.google.com",
+                  "DOMAIN-SUFFIX,geller-pa.googleapis.com", "DOMAIN-SUFFIX,cloudcode-pa.googleapis.com",
+                  "DOMAIN-SUFFIX,generativelanguage.googleapis.com", "DOMAIN-SUFFIX,proactivebackend-pa.googleapis.com",
+                  r"URL-REGEX,https://www\\.google\\.com/.*continue=https://gemini\\.google\\.com.+",
+              ]),
+              ("OpenAI：ChatGPT、Sora 与 OpenAI API", [
+                  "DOMAIN-KEYWORD,openai", "DOMAIN-SUFFIX,ai.com", "DOMAIN-SUFFIX,chat.com",
+                  "DOMAIN-SUFFIX,chatgpt.com", "DOMAIN-SUFFIX,chatgpt.site", "DOMAIN-SUFFIX,oaistatic.com",
+                  "DOMAIN-SUFFIX,sora.com",
+              ]),
+              ("Anthropic：Claude", [
+                  "DOMAIN-SUFFIX,anthropic.com", "DOMAIN-SUFFIX,claude.ai", "DOMAIN-SUFFIX,claude.com",
+                  "DOMAIN,claude.site", "DOMAIN,bridge.claudeusercontent.com",
+              ]),
+              ("xAI：Grok", ["DOMAIN-SUFFIX,x.ai", "DOMAIN-SUFFIX,grok.com"]),
+              ("Perplexity", ["DOMAIN-SUFFIX,perplexity.ai"]),
+              ("OpenRouter 与 Groq 模型服务", ["DOMAIN,openrouter.ai", "DOMAIN-SUFFIX,groq.com"]),
+              ("AI 开发平台与代码助手：Dify、Poe、Cursor、Windsurf 等", [
+                  "DOMAIN-SUFFIX,g.ai", "DOMAIN-SUFFIX,dify.ai", "DOMAIN-SUFFIX,poe.com",
+                  "DOMAIN-SUFFIX,jasper.ai", "DOMAIN-SUFFIX,openart.ai", "DOMAIN-SUFFIX,clipdrop.co",
+                  "DOMAIN-SUFFIX,opencode.ai", "DOMAIN-SUFFIX,cursor.sh", "DOMAIN,cloud.zed.dev",
+                  "DOMAIN,api.jetbrains.ai", "DOMAIN,server.codeium.com", "DOMAIN,server.self-serve.windsurf.com",
+                  "DOMAIN,gateway.ai.cloudflare.com", "DOMAIN,api.github.com",
+              ]),
+          ]
 
-          def _matches(entry, label, categories, suffix_categories, exact_categories, keywords, url_regex):
-              if entry == url_regex:
-                  return label.startswith("Google AI")
-              parts = entry.split(",", 1)
-              if len(parts) != 2:
-                  return False
-              kind, value = parts
-              value = value.strip()
-              if kind == "DOMAIN-SUFFIX":
-                  return value in suffix_categories[label]
-              if kind == "DOMAIN":
-                  return value in categories[label] or value in exact_categories[label]
-              if kind == "DOMAIN-KEYWORD":
-                  return keywords.get(value) == label
-              return False
+          remaining = set(source) | set(local)
+          output = header[:]
+          for title, entries in groups:
+              output.extend(["", f"# {title}"])
+              for entry in entries:
+                  if entry in remaining:
+                      output.append(entry)
+                      remaining.remove(entry)
+          output.extend(["", "# 其他上游 AI 服务（暂未细分）"])
+          for entry in sorted(remaining):
+              output.append(entry)
+          path.write_text("\\n".join(output) + "\\n", encoding="utf-8")
 
       - name: Validate Surge rule format
         run: python scripts/validate_rules.py
