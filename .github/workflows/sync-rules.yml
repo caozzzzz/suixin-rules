@@ -78,7 +78,7 @@ jobs:
                   "DOMAIN-SUFFIX,generativeai.google", "DOMAIN-SUFFIX,makersuite.google.com",
                   "DOMAIN-SUFFIX,geller-pa.googleapis.com", "DOMAIN-SUFFIX,cloudcode-pa.googleapis.com",
                   "DOMAIN-SUFFIX,generativelanguage.googleapis.com", "DOMAIN-SUFFIX,proactivebackend-pa.googleapis.com",
-                  r"URL-REGEX,https://www\\.google\\.com/.*continue=https://gemini\\.google\\.com.+",
+                  r"URL-REGEX,https://www\.google\.com/.*continue=https://gemini\.google\.com.+",
               ]),
               ("OpenAI：ChatGPT、Sora 与 OpenAI API", [
                   "DOMAIN-KEYWORD,openai", "DOMAIN-SUFFIX,ai.com", "DOMAIN-SUFFIX,chat.com",
