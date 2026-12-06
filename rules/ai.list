@@ -1,19 +1,7 @@
-#########################################
-# Sukka's Ruleset - AIGC Domains
-# Last Updated: 2026-11-30T09:44:05.908Z
-# Size: 61
-# License: AGPL 3.0
-# Homepage: https://ruleset.skk.moe
-# GitHub: https://github.com/SukkaW/Surge
-#
-# This file contains domains of OpenAI, Claude.
-#
-# $content-hash-v1$:mlASt2M64Fm0FnXsUziktXyyP2S5pp270dEw5kfQ7gM$
-#########################################
-# Google AI：Gemini、Antigravity、NotebookLM、AI Studio、Jules 与登录认证
-DOMAIN,oauth2.googleapis.com
-DOMAIN,accounts.google.com
-DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
+# AI domain rules grouped by service. Upstream rules are categorized where identified.
+# Unknown upstream entries are kept in the final section.
+
+# Google AI：Gemini、Antigravity、NotebookLM、AI Studio、Jules 与 Google 登录认证
 DOMAIN,ai.google.dev
 DOMAIN,jules.google.com
 DOMAIN,antigravity.google
@@ -25,6 +13,9 @@ DOMAIN,robinfrontend-pa.googleapis.com
 DOMAIN,alkalicore-pa.clients6.google.com
 DOMAIN,daily-cloudcode-pa.googleapis.com
 DOMAIN,daily-cloudcode-pa.sandbox.googleapis.com
+DOMAIN,oauth2.googleapis.com
+DOMAIN,accounts.google.com
+DOMAIN-KEYWORD,alkalimakersuite-pa.clients6.google.com
 DOMAIN-SUFFIX,gemini.google
 DOMAIN-SUFFIX,gemini.google.com
 DOMAIN-SUFFIX,bard.google.com
@@ -39,18 +30,16 @@ DOMAIN-SUFFIX,geller-pa.googleapis.com
 DOMAIN-SUFFIX,cloudcode-pa.googleapis.com
 DOMAIN-SUFFIX,generativelanguage.googleapis.com
 DOMAIN-SUFFIX,proactivebackend-pa.googleapis.com
-DOMAIN-KEYWORD,alkalimakersuite-pa.clients6.google.com
-URL-REGEX,https://www\\.google\\.com/.*continue=https://gemini\\.google\\.com.+
+URL-REGEX,https://www\.google\.com/.*continue=https://gemini\.google\.com.+
 
-# OpenAI：ChatGPT、API、Sora 与静态资源
+# OpenAI：ChatGPT、Sora 与 OpenAI API
+DOMAIN-KEYWORD,openai
 DOMAIN-SUFFIX,ai.com
 DOMAIN-SUFFIX,chat.com
 DOMAIN-SUFFIX,chatgpt.com
 DOMAIN-SUFFIX,chatgpt.site
 DOMAIN-SUFFIX,oaistatic.com
 DOMAIN-SUFFIX,sora.com
-DOMAIN,api.github.com
-DOMAIN-KEYWORD,openai
 
 # Anthropic：Claude
 DOMAIN-SUFFIX,anthropic.com
@@ -59,7 +48,7 @@ DOMAIN-SUFFIX,claude.com
 DOMAIN,claude.site
 DOMAIN,bridge.claudeusercontent.com
 
-# xAI、Grok
+# xAI：Grok
 DOMAIN-SUFFIX,x.ai
 DOMAIN-SUFFIX,grok.com
 
@@ -70,7 +59,8 @@ DOMAIN-SUFFIX,perplexity.ai
 DOMAIN,openrouter.ai
 DOMAIN-SUFFIX,groq.com
 
-# AI 开发平台、模型工具与代码助手
+# AI 开发平台与代码助手：Dify、Poe、Cursor、Windsurf 等
+DOMAIN-SUFFIX,g.ai
 DOMAIN-SUFFIX,dify.ai
 DOMAIN-SUFFIX,poe.com
 DOMAIN-SUFFIX,jasper.ai
@@ -83,4 +73,9 @@ DOMAIN,api.jetbrains.ai
 DOMAIN,server.codeium.com
 DOMAIN,server.self-serve.windsurf.com
 DOMAIN,gateway.ai.cloudflare.com
-################## EOF ##################
+DOMAIN,api.github.com
+
+# 其他上游 AI 服务（暂未细分）
+DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
+DOMAIN-SUFFIX,clau.de
+DOMAIN-SUFFIX,meta.ai
