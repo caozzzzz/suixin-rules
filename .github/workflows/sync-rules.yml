@@ -29,9 +29,7 @@ jobs:
             local url="$1"
             local output="$2"
             local temporary="${output}.tmp"
-            curl --fail --location --retry 3 --retry-all-errors \\
-              --connect-timeout 15 --max-time 180 \\
-              "$url" --output "$temporary"
+            curl --fail --location --retry 3 --retry-all-errors --connect-timeout 15 --max-time 180 "$url" --output "$temporary"
             test -s "$temporary"
             mv "$temporary" "$output"
           }
@@ -112,7 +110,7 @@ jobs:
           output.extend(["", "# 其他上游 AI 服务（暂未细分）"])
           for entry in sorted(remaining):
               output.append(entry)
-          path.write_text("\\n".join(output) + "\\n", encoding="utf-8")
+          path.write_text("\n".join(output) + "\n", encoding="utf-8")
 
       - name: Validate Surge rule format
         run: python scripts/validate_rules.py
