@@ -1,0 +1,55 @@
+{
+  "$schema": "https://sing-box.sagernet.org/schema.json",
+  "log": {"level": "warn", "timestamp": true},
+  "dns": {
+    "servers": [
+      {"type": "local", "tag": "dns-local"},
+      {"type": "https", "tag": "dns-remote", "server": "cloudflare-dns.com", "detour": "Proxy🪁"}
+    ],
+    "rules": [{"rule_set": ["china", "geosite-cn"], "server": "dns-local"}],
+    "final": "dns-remote",
+    "strategy": "prefer_ipv4"
+  },
+  "inbounds": [{
+    "type": "tun",
+    "tag": "tun-in",
+    "interface_name": "singbox-tun",
+    "address": ["172.19.0.1/30"],
+    "mtu": 1500,
+    "stack": "mixed",
+    "auto_route": true,
+    "strict_route": false
+  }],
+  "outbounds": [
+    {"type": "selector", "tag": "Proxy🪁", "outbounds": ["direct"], "default": "direct"},
+    {"type": "direct", "tag": "direct"},
+    {"type": "block", "tag": "block"}
+  ],
+  "route": {
+    "auto_detect_interface": true,
+    "rule_set": [
+      {"type": "local", "tag": "apple-ai", "format": "source", "path": "sing-box/rules/apple-ai.json"},
+      {"type": "local", "tag": "ai", "format": "source", "path": "sing-box/rules/ai.json"},
+      {"type": "local", "tag": "apple", "format": "source", "path": "sing-box/rules/apple.json"},
+      {"type": "local", "tag": "netflix", "format": "source", "path": "sing-box/rules/netflix.json"},
+      {"type": "local", "tag": "telegram", "format": "source", "path": "sing-box/rules/telegram.json"},
+      {"type": "local", "tag": "twitter", "format": "source", "path": "sing-box/rules/twitter.json"},
+      {"type": "local", "tag": "tiktok", "format": "source", "path": "sing-box/rules/tiktok.json"},
+      {"type": "local", "tag": "spotify", "format": "source", "path": "sing-box/rules/spotify.json"},
+      {"type": "local", "tag": "youtube", "format": "source", "path": "sing-box/rules/youtube.json"},
+      {"type": "local", "tag": "china", "format": "source", "path": "sing-box/rules/china.json"},
+      {"type": "local", "tag": "adblock", "format": "source", "path": "sing-box/rules/adblock.json"},
+      {"type": "local", "tag": "geosite-cn", "format": "binary", "path": "sing-box/upstream/geosite-cn.srs"},
+      {"type": "local", "tag": "geosite-gfw", "format": "binary", "path": "sing-box/upstream/geosite-gfw.srs"},
+      {"type": "local", "tag": "geoip-cn", "format": "binary", "path": "sing-box/upstream/geoip-cn.srs"}
+    ],
+    "rules": [
+      {"rule_set": ["adblock"], "outbound": "block"},
+      {"rule_set": ["geosite-gfw", "ai"], "outbound": "Proxy🪁"},
+      {"rule_set": ["apple-ai", "apple", "netflix", "telegram", "twitter", "tiktok", "spotify", "youtube"], "outbound": "Proxy🪁"},
+      {"rule_set": ["china", "geosite-cn", "geoip-cn"], "outbound": "direct"},
+      {"ip_is_private": true, "outbound": "direct"}
+    ],
+    "final": "Proxy🪁"
+  }
+}

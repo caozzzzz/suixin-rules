@@ -1,0 +1,5 @@
+{
+  "geosite-cn": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-cn.srs",
+  "geosite-gfw": "https://raw.githubusercontent.com/Toperlock/sing-box-geosite/main/rule/gfw.srs",
+  "geoip-cn": "https://raw.githubusercontent.com/SagerNet/sing-geoip/rule-set/geoip-cn.srs"
+}
