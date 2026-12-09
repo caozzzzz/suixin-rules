@@ -6,7 +6,11 @@
       {"type": "local", "tag": "dns-local"},
       {"type": "https", "tag": "dns-remote", "server": "cloudflare-dns.com", "detour": "Proxy🪁", "domain_resolver": "dns-local"}
     ],
-    "rules": [{"rule_set": ["china", "geosite-cn"], "server": "dns-local"}],
+    "rules": [
+      {"clash_mode": "direct", "server": "dns-local"},
+      {"clash_mode": "global", "server": "dns-remote"},
+      {"rule_set": ["china", "geosite-cn"], "server": "dns-local"}
+    ],
     "final": "dns-remote",
     "strategy": "prefer_ipv4"
   },
@@ -20,6 +24,12 @@
     "auto_route": true,
     "strict_route": false
   }],
+  "experimental": {
+    "clash_api": {
+      "external_controller": "127.0.0.1:9090",
+      "default_mode": "Rule"
+    }
+  },
   "outbounds": [
     {"type": "selector", "tag": "Proxy🪁", "outbounds": ["direct"], "default": "direct"},
     {"type": "direct", "tag": "direct"},
@@ -45,6 +55,8 @@
       {"type": "local", "tag": "geoip-cn", "format": "binary", "path": "sing-box/upstream/geoip-cn.srs"}
     ],
     "rules": [
+      {"clash_mode": "direct", "outbound": "direct"},
+      {"clash_mode": "global", "outbound": "Proxy🪁"},
       {"rule_set": ["adblock"], "outbound": "block"},
       {"rule_set": ["geosite-gfw", "ai"], "outbound": "Proxy🪁"},
       {"rule_set": ["apple-ai", "apple", "netflix", "telegram", "twitter", "tiktok", "spotify", "youtube"], "outbound": "Proxy🪁"},
