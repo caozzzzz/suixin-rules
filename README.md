@@ -22,6 +22,7 @@
 | Clash | [clash.yaml](https://raw.githubusercontent.com/caozzzzz/suixin-rules/main/clash.yaml) | 在配置中填写 Clash 格式订阅或节点 |
 | Clash Mi | [clashmi.yaml](https://raw.githubusercontent.com/caozzzzz/suixin-rules/main/clashmi.yaml) | 同 Clash；默认开启 TUN |
 | Clash Verge | [clashverge.yaml](https://raw.githubusercontent.com/caozzzzz/suixin-rules/main/clashverge.yaml) | 同 Clash；默认关闭 TUN |
+| sing-box 手机 | [sing-box-mobile.json](https://raw.githubusercontent.com/caozzzzz/suixin-rules/main/sing-box-mobile.json) | 手动加入节点；默认开启 TUN |
 
 ## 首次导入
 
@@ -153,7 +154,7 @@ FINAL,Final,dns-failed
 ├── scripts/
 │   ├── generate-icons.py                  # 生成图标
 │   ├── generate-singbox-rules.py           # 转换 sing-box 规则集
-│   └── sync-singbox-upstream.py            # 下载并校验上游 SRS 规则
+│   ├── sync-singbox-upstream.py            # 下载并校验上游 SRS 规则
 │   ├── requirements-icons.txt             # 固定图标依赖 Pillow==11.1.0
 │   └── validate_rules.py                  # 检查规则格式
 └── .github/workflows/                      # 自动同步与图标生成
