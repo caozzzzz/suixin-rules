@@ -1,0 +1,45 @@
+{
+  "adblock.list": {
+    "URL-REGEX": 2
+  },
+  "ai.list": {
+    "URL-REGEX": 1
+  },
+  "apple-ai.list": {},
+  "apple.list": {
+    "USER-AGENT": 23,
+    "PROCESS-NAME": 13
+  },
+  "china.list": {
+    "IP-ASN": 1,
+    "USER-AGENT": 65,
+    "PROCESS-NAME": 12
+  },
+  "netflix.list": {
+    "USER-AGENT": 1,
+    "PROCESS-NAME": 1
+  },
+  "openai.list": {
+    "IP-ASN": 1
+  },
+  "spotify.list": {
+    "USER-AGENT": 1,
+    "PROCESS-NAME": 1
+  },
+  "telegram.list": {
+    "IP-ASN": 5,
+    "PROCESS-NAME": 5,
+    "OR": 1
+  },
+  "tiktok.list": {
+    "USER-AGENT": 1,
+    "PROCESS-NAME": 1
+  },
+  "twitter.list": {},
+  "youtube-music.list": {
+    "USER-AGENT": 4
+  },
+  "youtube.list": {
+    "USER-AGENT": 7
+  }
+}

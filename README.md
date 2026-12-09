@@ -98,6 +98,20 @@ Mi / Verge 可通过 `tun.enable` 切换；Clash 文件没有完整 TUN 预设�
 | [adblock.list](rules/adblock.list) | 备用广告规则，主配置默认不引用 |
 | [openai.list](rules/openai.list) | 旧 OpenAI 兼容文件，当前主配置不引用 |
 
+### sing-box
+
+[sing-box.json](sing-box.json) 是基于同一套分流顺序的 sing-box 模板，监听本机 `127.0.0.1:7890`。规则集位于 [sing-box/rules](sing-box/rules)，由 `scripts/generate-singbox-rules.py` 从共享 `.list` 规则转换而来，使用 sing-box 的 source rule-set 格式。
+
+模板默认只有 `direct`、`block` 和一个名为 `Proxy🪁` 的选择器；导入后请把自己的 VMess、Snell、AnyTLS 等出站节点加入 `outbounds`，再将节点标签加入 `Proxy🪁.outbounds`。模板不包含节点密码或订阅地址。
+
+转换会保留 `DOMAIN`、`DOMAIN-SUFFIX`、`DOMAIN-KEYWORD`、`IP-CIDR` 和 `IP-CIDR6`。Surge 专用的 `USER-AGENT`、`URL-REGEX`、`PROCESS-NAME`、`IP-ASN` 等条目不会硬塞进 sing-box；具体跳过数量见 [conversion-report.json](sing-box/rules/conversion-report.json)。重新同步共享规则后运行：
+
+```shell
+python scripts/generate-singbox-rules.py
+```
+
+sing-box 版本差异较大，建议使用支持 source rule-set 的 1.8+；当前模板按官方 source format v3 编写。规则集是本地文件，不依赖第三方上游下载。
+
 GitHub Actions 每天北京时间 **06:20** 同步上游并检查格式，也可在 Actions 手动运行 **Sync Surge rules**。仓库更新规则文件与客户端拉取更新是两个步骤，客户端何时应用以自身更新机制为准。
 
 <details>
@@ -126,7 +140,9 @@ FINAL,Final,dns-failed
 ├── README.md
 ├── surge.conf / shadowrocket.conf          # Surge、Shadowrocket 入口
 ├── clash.yaml / clashmi.yaml / clashverge.yaml
+├── sing-box.json                           # sing-box 入口模板
 ├── rules/                                 # 共享规则集
+├── sing-box/rules/                         # 由共享规则转换的 sing-box source rule-set
 ├── icons/                                 # 成品图标及旧 URL 兼容文件
 │   └── source/                            # 18 枚图标源图片
 ├── examples/
@@ -134,6 +150,7 @@ FINAL,Final,dns-failed
 │   └── clash-subscription.yaml            # Clash 示例订阅
 ├── scripts/
 │   ├── generate-icons.py                  # 生成图标
+│   ├── generate-singbox-rules.py           # 转换 sing-box 规则集
 │   ├── requirements-icons.txt             # 固定图标依赖 Pillow==11.1.0
 │   └── validate_rules.py                  # 检查规则格式
 └── .github/workflows/                      # 自动同步与图标生成

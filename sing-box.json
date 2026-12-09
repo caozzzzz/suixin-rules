@@ -1,0 +1,77 @@
+{
+  "$schema": "https://sing-box.sagernet.org/schema.json",
+  "log": {
+    "level": "info",
+    "timestamp": true
+  },
+  "dns": {
+    "servers": [
+      {
+        "type": "local",
+        "tag": "dns-local"
+      },
+      {
+        "type": "https",
+        "tag": "dns-remote",
+        "server": "1.1.1.1",
+        "path": "/dns-query",
+        "detour": "Proxy🪁"
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": ["china"],
+        "server": "dns-local"
+      }
+    ],
+    "final": "dns-remote",
+    "strategy": "prefer_ipv4"
+  },
+  "inbounds": [
+    {
+      "type": "mixed",
+      "tag": "mixed-in",
+      "listen": "127.0.0.1",
+      "listen_port": 7890
+    }
+  ],
+  "outbounds": [
+    {
+      "type": "selector",
+      "tag": "Proxy🪁",
+      "outbounds": ["direct"],
+      "default": "direct"
+    },
+    {
+      "type": "direct",
+      "tag": "direct"
+    },
+    {
+      "type": "block",
+      "tag": "block"
+    }
+  ],
+  "route": {
+    "auto_detect_interface": true,
+    "rule_set": [
+      {"type": "local", "tag": "apple-ai", "format": "source", "path": "sing-box/rules/apple-ai.json"},
+      {"type": "local", "tag": "ai", "format": "source", "path": "sing-box/rules/ai.json"},
+      {"type": "local", "tag": "apple", "format": "source", "path": "sing-box/rules/apple.json"},
+      {"type": "local", "tag": "netflix", "format": "source", "path": "sing-box/rules/netflix.json"},
+      {"type": "local", "tag": "telegram", "format": "source", "path": "sing-box/rules/telegram.json"},
+      {"type": "local", "tag": "twitter", "format": "source", "path": "sing-box/rules/twitter.json"},
+      {"type": "local", "tag": "tiktok", "format": "source", "path": "sing-box/rules/tiktok.json"},
+      {"type": "local", "tag": "spotify", "format": "source", "path": "sing-box/rules/spotify.json"},
+      {"type": "local", "tag": "youtube-music", "format": "source", "path": "sing-box/rules/youtube-music.json"},
+      {"type": "local", "tag": "youtube", "format": "source", "path": "sing-box/rules/youtube.json"},
+      {"type": "local", "tag": "china", "format": "source", "path": "sing-box/rules/china.json"},
+      {"type": "local", "tag": "adblock", "format": "source", "path": "sing-box/rules/adblock.json"}
+    ],
+    "rules": [
+      {"rule_set": ["adblock"], "outbound": "block"},
+      {"rule_set": ["china"], "outbound": "direct"},
+      {"rule_set": ["apple-ai", "ai", "apple", "netflix", "telegram", "twitter", "tiktok", "spotify", "youtube-music", "youtube"], "outbound": "Proxy🪁"}
+    ],
+    "final": "Proxy🪁"
+  }
+}
