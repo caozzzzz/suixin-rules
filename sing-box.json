@@ -13,9 +13,10 @@
       {
         "type": "https",
         "tag": "dns-remote",
-        "server": "1.1.1.1",
+        "server": "cloudflare-dns.com",
         "path": "/dns-query",
-        "detour": "Proxy🪁"
+        "detour": "Proxy🪁",
+        "domain_resolver": "dns-local"
       }
     ],
     "rules": [
@@ -53,6 +54,7 @@
   ],
   "route": {
     "auto_detect_interface": true,
+    "default_domain_resolver": {"server": "dns-local", "strategy": "prefer_ipv4"},
     "rule_set": [
       {"type": "local", "tag": "apple-ai", "format": "source", "path": "sing-box/rules/apple-ai.json"},
       {"type": "local", "tag": "ai", "format": "source", "path": "sing-box/rules/ai.json"},

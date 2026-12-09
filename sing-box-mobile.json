@@ -4,7 +4,7 @@
   "dns": {
     "servers": [
       {"type": "local", "tag": "dns-local"},
-      {"type": "https", "tag": "dns-remote", "server": "cloudflare-dns.com", "detour": "Proxy🪁"}
+      {"type": "https", "tag": "dns-remote", "server": "cloudflare-dns.com", "detour": "Proxy🪁", "domain_resolver": "dns-local"}
     ],
     "rules": [{"rule_set": ["china", "geosite-cn"], "server": "dns-local"}],
     "final": "dns-remote",
@@ -27,6 +27,7 @@
   ],
   "route": {
     "auto_detect_interface": true,
+    "default_domain_resolver": {"server": "dns-local", "strategy": "prefer_ipv4"},
     "rule_set": [
       {"type": "local", "tag": "apple-ai", "format": "source", "path": "sing-box/rules/apple-ai.json"},
       {"type": "local", "tag": "ai", "format": "source", "path": "sing-box/rules/ai.json"},
