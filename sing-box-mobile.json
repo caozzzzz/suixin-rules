@@ -8,8 +8,7 @@
     ],
     "rules": [
       {"clash_mode": "direct", "server": "dns-local"},
-      {"clash_mode": "global", "server": "dns-remote"},
-      {"rule_set": ["china", "geosite-cn"], "server": "dns-local"}
+      {"clash_mode": "global", "server": "dns-remote"}
     ],
     "final": "dns-remote",
     "strategy": "prefer_ipv4"
@@ -24,6 +23,7 @@
     "auto_route": true,
     "strict_route": false
   }],
+  "http_clients": [{"tag": "rule-set", "detour": "Proxy🪁"}],
   "experimental": {
     "clash_api": {
       "external_controller": "127.0.0.1:9090",
@@ -37,6 +37,7 @@
   ],
   "route": {
     "auto_detect_interface": true,
+    "default_http_client": "rule-set",
     "default_domain_resolver": {"server": "dns-local", "strategy": "prefer_ipv4"},
     "rule_set": [
       {"type": "local", "tag": "apple-ai", "format": "source", "path": "sing-box/rules/apple-ai.json"},

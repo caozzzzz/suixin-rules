@@ -19,12 +19,7 @@
         "domain_resolver": "dns-local"
       }
     ],
-    "rules": [
-      {
-        "rule_set": ["china"],
-        "server": "dns-local"
-      }
-    ],
+    "rules": [],
     "final": "dns-remote",
     "strategy": "prefer_ipv4"
   },
