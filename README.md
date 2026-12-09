@@ -140,9 +140,11 @@ FINAL,Final,dns-failed
 ├── README.md
 ├── surge.conf / shadowrocket.conf          # Surge、Shadowrocket 入口
 ├── clash.yaml / clashmi.yaml / clashverge.yaml
-├── sing-box.json                           # sing-box 入口模板
+├── sing-box.json                           # sing-box 桌面/混合入站模板
+├── sing-box-mobile.json                    # 手机 TUN 模板（MTU 1500、非严格路由）
 ├── rules/                                 # 共享规则集
 ├── sing-box/rules/                         # 由共享规则转换的 sing-box source rule-set
+├── sing-box/upstream/                      # 已同步到本仓库的 sing-box 二进制规则集
 ├── icons/                                 # 成品图标及旧 URL 兼容文件
 │   └── source/                            # 18 枚图标源图片
 ├── examples/
@@ -151,6 +153,7 @@ FINAL,Final,dns-failed
 ├── scripts/
 │   ├── generate-icons.py                  # 生成图标
 │   ├── generate-singbox-rules.py           # 转换 sing-box 规则集
+│   └── sync-singbox-upstream.py            # 下载并校验上游 SRS 规则
 │   ├── requirements-icons.txt             # 固定图标依赖 Pillow==11.1.0
 │   └── validate_rules.py                  # 检查规则格式
 └── .github/workflows/                      # 自动同步与图标生成
