@@ -76,6 +76,5 @@ DOMAIN,gateway.ai.cloudflare.com
 DOMAIN,api.github.com
 
 # 其他上游 AI 服务（暂未细分）
-DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
 DOMAIN-SUFFIX,clau.de
 DOMAIN-SUFFIX,meta.ai
