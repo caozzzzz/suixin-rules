@@ -62,6 +62,15 @@
       "type": "selector",
       "tag": "Proxy🪁",
       "outbounds": [
+        "Self",
+        "direct"
+      ],
+      "default": "Self"
+    },
+    {
+      "type": "selector",
+      "tag": "Self",
+      "outbounds": [
         "direct"
       ],
       "default": "direct"
@@ -151,6 +160,96 @@
       "tag": "✨ AI",
       "outbounds": [
         "Proxy🪁",
+        "direct"
+      ],
+      "default": "Proxy🪁"
+    },
+    {
+      "type": "selector",
+      "tag": "🍎 Apple AI",
+      "outbounds": [
+        "Proxy🪁",
+        "Self",
+        "direct"
+      ],
+      "default": "Proxy🪁"
+    },
+    {
+      "type": "selector",
+      "tag": "🍎 Apple",
+      "outbounds": [
+        "Proxy🪁",
+        "Self",
+        "direct"
+      ],
+      "default": "direct"
+    },
+    {
+      "type": "selector",
+      "tag": "✈️ Telegram",
+      "outbounds": [
+        "Proxy🪁",
+        "Self",
+        "direct"
+      ],
+      "default": "Proxy🪁"
+    },
+    {
+      "type": "selector",
+      "tag": "🐦 Twitter/X",
+      "outbounds": [
+        "Proxy🪁",
+        "Self",
+        "direct"
+      ],
+      "default": "Proxy🪁"
+    },
+    {
+      "type": "selector",
+      "tag": "🎵 TikTok",
+      "outbounds": [
+        "Proxy🪁",
+        "Self",
+        "direct"
+      ],
+      "default": "Proxy🪁"
+    },
+    {
+      "type": "selector",
+      "tag": "🎵 Spotify",
+      "outbounds": [
+        "Proxy🪁",
+        "Self",
+        "direct"
+      ],
+      "default": "Proxy🪁"
+    },
+    {
+      "type": "selector",
+      "tag": "▶️ YouTube",
+      "outbounds": [
+        "Proxy🪁",
+        "Self",
+        "direct"
+      ],
+      "default": "Proxy🪁"
+    },
+    {
+      "type": "selector",
+      "tag": "🎥 Netflix",
+      "outbounds": [
+        "Proxy🪁",
+        "Self",
+        "direct"
+      ],
+      "default": "Proxy🪁"
+    },
+    {
+      "type": "selector",
+      "tag": "✨ AI",
+      "outbounds": [
+        "Proxy🪁",
+        "Self",
         "direct"
       ],
       "default": "Proxy🪁"
