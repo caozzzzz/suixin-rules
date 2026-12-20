@@ -1,7 +1,7 @@
 # AI domain rules grouped by service. Upstream rules are categorized where identified.
 # Unknown upstream entries are kept in the final section.
 
-# Google AI：Gemini、Antigravity、NotebookLM、AI Studio、Jules 与 Google 登录认证
+# Google AI：Gemini、Antigravity、NotebookLM、AI Studio、Jules（Google 登录认证已移至配置中的「Google 登录」组）
 DOMAIN,ai.google.dev
 DOMAIN,jules.google.com
 DOMAIN,antigravity.google
@@ -13,8 +13,6 @@ DOMAIN,robinfrontend-pa.googleapis.com
 DOMAIN,alkalicore-pa.clients6.google.com
 DOMAIN,daily-cloudcode-pa.googleapis.com
 DOMAIN,daily-cloudcode-pa.sandbox.googleapis.com
-DOMAIN,oauth2.googleapis.com
-DOMAIN,accounts.google.com
 DOMAIN-KEYWORD,alkalimakersuite-pa.clients6.google.com
 DOMAIN-SUFFIX,gemini.google
 DOMAIN-SUFFIX,gemini.google.com
@@ -54,6 +52,9 @@ DOMAIN-SUFFIX,grok.com
 
 # Perplexity
 DOMAIN-SUFFIX,perplexity.ai
+
+# Midjourney
+DOMAIN-SUFFIX,midjourney.com
 
 # OpenRouter 与 Groq 模型服务
 DOMAIN,openrouter.ai
