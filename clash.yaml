@@ -139,6 +139,13 @@ proxy-groups:
   - REJECT
   - DIRECT
 rule-providers:
+  Google-Login:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/caozzzzz/suixin-rules/main/rules/google-login.list
+    path: ./rule_provider/google-login.list
+    interval: 86400
   Apple-AI:
     type: http
     behavior: classical
@@ -231,6 +238,7 @@ rules:
 - DOMAIN-SUFFIX,github.io,Proxy🪁
 - RULE-SET,Apple-AI,Apple-AI
 - RULE-SET,AI,AI
+- RULE-SET,Google-Login,Google 登录
 - RULE-SET,Apple,Apple
 - RULE-SET,Netflix,Netflix
 - RULE-SET,Telegram,Telegram

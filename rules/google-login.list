@@ -1,0 +1,3 @@
+# Google 登录与 OAuth 认证
+DOMAIN,accounts.google.com
+DOMAIN,oauth2.googleapis.com
