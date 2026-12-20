@@ -1,29 +1,56 @@
 {
   "$schema": "https://sing-box.sagernet.org/schema.json",
-  "log": {"level": "warn", "timestamp": true},
+  "log": {
+    "level": "warn",
+    "timestamp": true
+  },
   "dns": {
     "servers": [
-      {"type": "local", "tag": "dns-local"},
-      {"type": "https", "tag": "dns-remote", "server": "cloudflare-dns.com", "detour": "Proxy🪁", "domain_resolver": "dns-local"}
+      {
+        "type": "local",
+        "tag": "dns-local"
+      },
+      {
+        "type": "https",
+        "tag": "dns-remote",
+        "server": "cloudflare-dns.com",
+        "detour": "Proxy🪁",
+        "domain_resolver": "dns-local"
+      }
     ],
     "rules": [
-      {"clash_mode": "direct", "server": "dns-local"},
-      {"clash_mode": "global", "server": "dns-remote"}
+      {
+        "clash_mode": "direct",
+        "server": "dns-local"
+      },
+      {
+        "clash_mode": "global",
+        "server": "dns-remote"
+      }
     ],
     "final": "dns-remote",
     "strategy": "prefer_ipv4"
   },
-  "inbounds": [{
-    "type": "tun",
-    "tag": "tun-in",
-    "interface_name": "singbox-tun",
-    "address": ["172.19.0.1/30"],
-    "mtu": 1500,
-    "stack": "mixed",
-    "auto_route": true,
-    "strict_route": false
-  }],
-  "http_clients": [{"tag": "rule-set", "detour": "Proxy🪁"}],
+  "inbounds": [
+    {
+      "type": "tun",
+      "tag": "tun-in",
+      "interface_name": "singbox-tun",
+      "address": [
+        "172.19.0.1/30"
+      ],
+      "mtu": 1500,
+      "stack": "mixed",
+      "auto_route": true,
+      "strict_route": false
+    }
+  ],
+  "http_clients": [
+    {
+      "tag": "rule-set",
+      "detour": "Proxy🪁"
+    }
+  ],
   "experimental": {
     "clash_api": {
       "external_controller": "127.0.0.1:9090",
@@ -31,38 +58,298 @@
     }
   },
   "outbounds": [
-    {"type": "selector", "tag": "Proxy🪁", "outbounds": ["direct"], "default": "direct"},
-    {"type": "direct", "tag": "direct"},
-    {"type": "block", "tag": "block"}
+    {
+      "type": "selector",
+      "tag": "Proxy🪁",
+      "outbounds": [
+        "direct"
+      ],
+      "default": "direct"
+    },
+    {
+      "type": "direct",
+      "tag": "direct"
+    },
+    {
+      "type": "block",
+      "tag": "block"
+    },
+    {
+      "type": "selector",
+      "tag": "🍎 Apple AI",
+      "outbounds": [
+        "Proxy🪁",
+        "direct"
+      ],
+      "default": "Proxy🪁"
+    },
+    {
+      "type": "selector",
+      "tag": "🍎 Apple",
+      "outbounds": [
+        "Proxy🪁",
+        "direct"
+      ],
+      "default": "direct"
+    },
+    {
+      "type": "selector",
+      "tag": "✈️ Telegram",
+      "outbounds": [
+        "Proxy🪁",
+        "direct"
+      ],
+      "default": "Proxy🪁"
+    },
+    {
+      "type": "selector",
+      "tag": "🐦 Twitter/X",
+      "outbounds": [
+        "Proxy🪁",
+        "direct"
+      ],
+      "default": "Proxy🪁"
+    },
+    {
+      "type": "selector",
+      "tag": "🎵 TikTok",
+      "outbounds": [
+        "Proxy🪁",
+        "direct"
+      ],
+      "default": "Proxy🪁"
+    },
+    {
+      "type": "selector",
+      "tag": "🎵 Spotify",
+      "outbounds": [
+        "Proxy🪁",
+        "direct"
+      ],
+      "default": "Proxy🪁"
+    },
+    {
+      "type": "selector",
+      "tag": "▶️ YouTube",
+      "outbounds": [
+        "Proxy🪁",
+        "direct"
+      ],
+      "default": "Proxy🪁"
+    },
+    {
+      "type": "selector",
+      "tag": "🎥 Netflix",
+      "outbounds": [
+        "Proxy🪁",
+        "direct"
+      ],
+      "default": "Proxy🪁"
+    },
+    {
+      "type": "selector",
+      "tag": "✨ AI",
+      "outbounds": [
+        "Proxy🪁",
+        "direct"
+      ],
+      "default": "Proxy🪁"
+    }
   ],
   "route": {
     "auto_detect_interface": true,
     "default_http_client": "rule-set",
-    "default_domain_resolver": {"server": "dns-local", "strategy": "prefer_ipv4"},
+    "default_domain_resolver": {
+      "server": "dns-local",
+      "strategy": "prefer_ipv4"
+    },
     "rule_set": [
-      {"type": "remote", "tag": "apple-ai", "format": "source", "url": "https://raw.githubusercontent.com/caozzzzz/suixin-rules/main/sing-box/rules/apple-ai.json", "update_interval": "24h"},
-      {"type": "remote", "tag": "ai", "format": "source", "url": "https://raw.githubusercontent.com/caozzzzz/suixin-rules/main/sing-box/rules/ai.json", "update_interval": "24h"},
-      {"type": "remote", "tag": "apple", "format": "source", "url": "https://raw.githubusercontent.com/caozzzzz/suixin-rules/main/sing-box/rules/apple.json", "update_interval": "24h"},
-      {"type": "remote", "tag": "netflix", "format": "source", "url": "https://raw.githubusercontent.com/caozzzzz/suixin-rules/main/sing-box/rules/netflix.json", "update_interval": "24h"},
-      {"type": "remote", "tag": "telegram", "format": "source", "url": "https://raw.githubusercontent.com/caozzzzz/suixin-rules/main/sing-box/rules/telegram.json", "update_interval": "24h"},
-      {"type": "remote", "tag": "twitter", "format": "source", "url": "https://raw.githubusercontent.com/caozzzzz/suixin-rules/main/sing-box/rules/twitter.json", "update_interval": "24h"},
-      {"type": "remote", "tag": "tiktok", "format": "source", "url": "https://raw.githubusercontent.com/caozzzzz/suixin-rules/main/sing-box/rules/tiktok.json", "update_interval": "24h"},
-      {"type": "remote", "tag": "spotify", "format": "source", "url": "https://raw.githubusercontent.com/caozzzzz/suixin-rules/main/sing-box/rules/spotify.json", "update_interval": "24h"},
-      {"type": "remote", "tag": "youtube", "format": "source", "url": "https://raw.githubusercontent.com/caozzzzz/suixin-rules/main/sing-box/rules/youtube.json", "update_interval": "24h"},
-      {"type": "remote", "tag": "china", "format": "source", "url": "https://raw.githubusercontent.com/caozzzzz/suixin-rules/main/sing-box/rules/china.json", "update_interval": "24h"},
-      {"type": "remote", "tag": "adblock", "format": "source", "url": "https://raw.githubusercontent.com/caozzzzz/suixin-rules/main/sing-box/rules/adblock.json", "update_interval": "24h"},
-      {"type": "remote", "tag": "geosite-cn", "format": "binary", "url": "https://raw.githubusercontent.com/caozzzzz/suixin-rules/main/sing-box/upstream/geosite-cn.srs", "update_interval": "7d"},
-      {"type": "remote", "tag": "geosite-gfw", "format": "binary", "url": "https://raw.githubusercontent.com/caozzzzz/suixin-rules/main/sing-box/upstream/geosite-gfw.srs", "update_interval": "7d"},
-      {"type": "remote", "tag": "geoip-cn", "format": "binary", "url": "https://raw.githubusercontent.com/caozzzzz/suixin-rules/main/sing-box/upstream/geoip-cn.srs", "update_interval": "7d"}
+      {
+        "type": "remote",
+        "tag": "apple-ai",
+        "format": "source",
+        "url": "https://raw.githubusercontent.com/caozzzzz/suixin-rules/main/sing-box/rules/apple-ai.json",
+        "update_interval": "24h"
+      },
+      {
+        "type": "remote",
+        "tag": "ai",
+        "format": "source",
+        "url": "https://raw.githubusercontent.com/caozzzzz/suixin-rules/main/sing-box/rules/ai.json",
+        "update_interval": "24h"
+      },
+      {
+        "type": "remote",
+        "tag": "apple",
+        "format": "source",
+        "url": "https://raw.githubusercontent.com/caozzzzz/suixin-rules/main/sing-box/rules/apple.json",
+        "update_interval": "24h"
+      },
+      {
+        "type": "remote",
+        "tag": "netflix",
+        "format": "source",
+        "url": "https://raw.githubusercontent.com/caozzzzz/suixin-rules/main/sing-box/rules/netflix.json",
+        "update_interval": "24h"
+      },
+      {
+        "type": "remote",
+        "tag": "telegram",
+        "format": "source",
+        "url": "https://raw.githubusercontent.com/caozzzzz/suixin-rules/main/sing-box/rules/telegram.json",
+        "update_interval": "24h"
+      },
+      {
+        "type": "remote",
+        "tag": "twitter",
+        "format": "source",
+        "url": "https://raw.githubusercontent.com/caozzzzz/suixin-rules/main/sing-box/rules/twitter.json",
+        "update_interval": "24h"
+      },
+      {
+        "type": "remote",
+        "tag": "tiktok",
+        "format": "source",
+        "url": "https://raw.githubusercontent.com/caozzzzz/suixin-rules/main/sing-box/rules/tiktok.json",
+        "update_interval": "24h"
+      },
+      {
+        "type": "remote",
+        "tag": "spotify",
+        "format": "source",
+        "url": "https://raw.githubusercontent.com/caozzzzz/suixin-rules/main/sing-box/rules/spotify.json",
+        "update_interval": "24h"
+      },
+      {
+        "type": "remote",
+        "tag": "youtube",
+        "format": "source",
+        "url": "https://raw.githubusercontent.com/caozzzzz/suixin-rules/main/sing-box/rules/youtube.json",
+        "update_interval": "24h"
+      },
+      {
+        "type": "remote",
+        "tag": "china",
+        "format": "source",
+        "url": "https://raw.githubusercontent.com/caozzzzz/suixin-rules/main/sing-box/rules/china.json",
+        "update_interval": "24h"
+      },
+      {
+        "type": "remote",
+        "tag": "adblock",
+        "format": "source",
+        "url": "https://raw.githubusercontent.com/caozzzzz/suixin-rules/main/sing-box/rules/adblock.json",
+        "update_interval": "24h"
+      },
+      {
+        "type": "remote",
+        "tag": "geosite-cn",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/caozzzzz/suixin-rules/main/sing-box/upstream/geosite-cn.srs",
+        "update_interval": "7d"
+      },
+      {
+        "type": "remote",
+        "tag": "geosite-gfw",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/caozzzzz/suixin-rules/main/sing-box/upstream/geosite-gfw.srs",
+        "update_interval": "7d"
+      },
+      {
+        "type": "remote",
+        "tag": "geoip-cn",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/caozzzzz/suixin-rules/main/sing-box/upstream/geoip-cn.srs",
+        "update_interval": "7d"
+      }
     ],
     "rules": [
-      {"clash_mode": "direct", "outbound": "direct"},
-      {"clash_mode": "global", "outbound": "Proxy🪁"},
-      {"rule_set": ["adblock"], "outbound": "block"},
-      {"rule_set": ["geosite-gfw", "ai"], "outbound": "Proxy🪁"},
-      {"rule_set": ["apple-ai", "apple", "netflix", "telegram", "twitter", "tiktok", "spotify", "youtube"], "outbound": "Proxy🪁"},
-      {"rule_set": ["china", "geosite-cn", "geoip-cn"], "outbound": "direct"},
-      {"ip_is_private": true, "outbound": "direct"}
+      {
+        "clash_mode": "direct",
+        "outbound": "direct"
+      },
+      {
+        "clash_mode": "global",
+        "outbound": "Proxy🪁"
+      },
+      {
+        "rule_set": [
+          "adblock"
+        ],
+        "outbound": "block"
+      },
+      {
+        "rule_set": [
+          "apple-ai"
+        ],
+        "outbound": "🍎 Apple AI"
+      },
+      {
+        "rule_set": [
+          "apple"
+        ],
+        "outbound": "🍎 Apple"
+      },
+      {
+        "rule_set": [
+          "netflix"
+        ],
+        "outbound": "🎥 Netflix"
+      },
+      {
+        "rule_set": [
+          "telegram"
+        ],
+        "outbound": "✈️ Telegram"
+      },
+      {
+        "rule_set": [
+          "twitter"
+        ],
+        "outbound": "🐦 Twitter/X"
+      },
+      {
+        "rule_set": [
+          "tiktok"
+        ],
+        "outbound": "🎵 TikTok"
+      },
+      {
+        "rule_set": [
+          "spotify"
+        ],
+        "outbound": "🎵 Spotify"
+      },
+      {
+        "rule_set": [
+          "youtube"
+        ],
+        "outbound": "▶️ YouTube"
+      },
+      {
+        "rule_set": [
+          "ai"
+        ],
+        "outbound": "✨ AI"
+      },
+      {
+        "rule_set": [
+          "geosite-gfw"
+        ],
+        "outbound": "Proxy🪁"
+      },
+      {
+        "rule_set": [
+          "china",
+          "geosite-cn",
+          "geoip-cn"
+        ],
+        "outbound": "direct"
+      },
+      {
+        "ip_is_private": true,
+        "outbound": "direct"
+      }
     ],
     "final": "Proxy🪁"
   }
