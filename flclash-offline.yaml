@@ -1,0 +1,290 @@
+# 随心规则 · FlClash 离线节点版
+# 节点直接写入本文件，不依赖机场订阅；规则集保持远程更新。
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+ipv6: false
+unified-delay: true
+tcp-concurrent: true
+profile:
+  store-selected: true
+  store-fake-ip: true
+tun:
+  enable: false
+  stack: mixed
+  dns-hijack:
+    - any:53
+    - tcp://any:53
+  auto-route: true
+  auto-detect-interface: true
+dns:
+  enable: true
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  default-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+  nameserver:
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
+  proxy-server-nameserver:
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
+  fake-ip-filter:
+    - '*.lan'
+    - '*.local'
+    - localhost
+    - captive.apple.com
+    - time.*.apple.com
+    - ntp.*.com
+    - '*.pool.ntp.org'
+proxies:
+  - name: Zus
+    type: vmess
+    server: f.246780.xyz
+    port: 9999
+    uuid: 0a853887-1a95-4037-a0dd-e367ead296fe
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: f.caozz.fun
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: dm.toutiao.com
+  - name: Zjp
+    type: vmess
+    server: bhmtnvrfwioo.ap-northeast-1.clawcloudrun.com
+    port: 443
+    uuid: 86971374-69f6-49c0-9eb2-c600d683bf02
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    servername: bhmtnvrfwioo.ap-northeast-1.clawcloudrun.com
+  - name: snell5
+    type: snell
+    server: 161.153.0.188
+    port: 17811
+    psk: AekkozvgUMURHTZ83fhCmQ5PrKi2cekQ
+    version: 5
+    udp: true
+  - name: snell6
+    type: snell
+    server: 161.153.0.188
+    port: 27017
+    psk: guqjO4kcGDnqaojfeWBV5sxtPYNCfTdaXiP6Pb58Ano/rmwd
+    version: 6
+    mode: default
+    reuse: true
+    tfo: true
+    udp: true
+  - name: snelljp
+    type: snell
+    server: 161.33.165.157
+    port: 27017
+    psk: +MPWd4CPDDknKPL8baUEaOPJFHJ2CnMEPLv40Kh7ccMPWnq8
+    version: 6
+    mode: default
+    reuse: true
+    tfo: true
+    udp: true
+  - name: snell2
+    type: snell
+    server: 161.153.0.188
+    port: 32781
+    psk: 7c08aac11d5af45bcdb4787798c6723db4008939f8ecb0f55c273e427907742e
+    version: 6
+    mode: default
+    reuse: true
+    tfo: true
+    udp: true
+  - name: anytls
+    type: anytls
+    server: j.8633009.xyz
+    port: 52526
+    password: GVXR/LW58G8JhmiOa25iAuiUnRD9nCuB0wZogt1TO3w=
+    sni: j.8633009.xyz
+    udp: true
+  - name: Snell6141
+    type: snell
+    server: 141.148.141.141
+    port: 27017
+    psk: bc1e6e0105b4114578457369b59aaef72876edf2ef72205c69313bd1ce93ec64
+    version: 6
+    mode: default
+    reuse: true
+    tfo: true
+    udp: true
+  - name: AnyTLS141
+    type: anytls
+    server: j.8633002.xyz
+    port: 52526
+    password: aoyMQDwDGGARTrSnms6+Wj2lt1UbEJ/BCVJ9+WELXy4=
+    sni: j.8633002.xyz
+    udp: true
+  - name: HY2
+    type: hysteria2
+    server: j.8633009.xyz
+    port: 8443
+    password: 'hy2:f3bdc5f49fb10bbad7ed5badbd6657a5a0547781d3933360'
+    up: 100 Mbps
+    down: 100 Mbps
+    sni: j.8633009.xyz
+    obfs: salamander
+    obfs-password: a0d2ac4d1ec6445a954a54cc0ad821776e57630ab584ab7b
+  - name: HY2141
+    type: hysteria2
+    server: j.8633002.xyz
+    port: 443
+    password: 'hy2:c8f07d83a866cd104be2a679c39de52237579b631b70878eaf89c7bca4dcc37f'
+    sni: j.8633002.xyz
+    obfs: salamander
+    obfs-password: 50f03bf65f9474f2f78a36f8eb25ded979bd5bc14254e05aeacdf4fda17d7813
+proxy-groups:
+  - name: Self
+    type: select
+    proxies: [Zus, Zjp, snell5, snell6, snelljp, snell2, anytls, Snell6141, AnyTLS141, HY2, HY2141]
+  - name: Proxy🪁
+    type: select
+    proxies: [Self, DIRECT]
+  - name: Google-Login
+    type: select
+    proxies: [Proxy🪁, Self, DIRECT]
+  - name: AI
+    type: select
+    proxies: [Self, Proxy🪁, DIRECT]
+  - name: Apple-AI
+    type: select
+    proxies: [Proxy🪁, Self, DIRECT]
+  - name: Apple
+    type: select
+    proxies: [DIRECT, Proxy🪁, Self]
+  - name: Netflix
+    type: select
+    proxies: [Proxy🪁, Self, DIRECT]
+  - name: Telegram
+    type: select
+    proxies: [Proxy🪁, Self, DIRECT]
+  - name: Twitter
+    type: select
+    proxies: [Proxy🪁, Self, DIRECT]
+  - name: TikTok
+    type: select
+    proxies: [Proxy🪁, Self, DIRECT]
+  - name: Spotify
+    type: select
+    proxies: [Proxy🪁, Self, DIRECT]
+  - name: YouTube
+    type: select
+    proxies: [Proxy🪁, Self, DIRECT]
+  - name: YouTube-Music
+    type: select
+    proxies: [Proxy🪁, Self, DIRECT]
+  - name: 兜底
+    type: select
+    proxies: [Proxy🪁, DIRECT]
+rule-providers:
+  Google-Login:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/caozzzzz/suixin-rules/main/rules/google-login.list
+    path: ./rule_provider/google-login.list
+    interval: 86400
+  Apple-AI:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/caozzzzz/suixin-rules/main/rules/apple-ai.list
+    path: ./rule_provider/apple-ai.list
+    interval: 86400
+  AI:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/caozzzzz/suixin-rules/main/rules/ai.list
+    path: ./rule_provider/ai.list
+    interval: 86400
+  Apple:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/caozzzzz/suixin-rules/main/rules/apple.list
+    path: ./rule_provider/apple.list
+    interval: 86400
+  China:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/caozzzzz/suixin-rules/main/rules/china.list
+    path: ./rule_provider/china.list
+    interval: 86400
+  Netflix:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/caozzzzz/suixin-rules/main/rules/netflix.list
+    path: ./rule_provider/netflix.list
+    interval: 86400
+  Telegram:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/caozzzzz/suixin-rules/main/rules/telegram.list
+    path: ./rule_provider/telegram.list
+    interval: 86400
+  Twitter:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/caozzzzz/suixin-rules/main/rules/twitter.list
+    path: ./rule_provider/twitter.list
+    interval: 86400
+  TikTok:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/caozzzzz/suixin-rules/main/rules/tiktok.list
+    path: ./rule_provider/tiktok.list
+    interval: 86400
+  Spotify:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/caozzzzz/suixin-rules/main/rules/spotify.list
+    path: ./rule_provider/spotify.list
+    interval: 86400
+  YouTube-Music:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/caozzzzz/suixin-rules/main/rules/youtube-music.list
+    path: ./rule_provider/youtube-music.list
+    interval: 86400
+  YouTube:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/caozzzzz/suixin-rules/main/rules/youtube.list
+    path: ./rule_provider/youtube.list
+    interval: 86400
+rules:
+  - RULE-SET,Google-Login,Google-Login
+  - RULE-SET,Apple-AI,Apple-AI
+  - RULE-SET,AI,AI
+  - RULE-SET,Apple,Apple
+  - RULE-SET,Netflix,Netflix
+  - RULE-SET,Telegram,Telegram
+  - RULE-SET,Twitter,Twitter
+  - RULE-SET,TikTok,TikTok
+  - RULE-SET,Spotify,Spotify
+  - RULE-SET,YouTube-Music,YouTube-Music
+  - RULE-SET,YouTube,YouTube
+  - RULE-SET,China,DIRECT
+  - GEOIP,CN,DIRECT
+  - MATCH,兜底
