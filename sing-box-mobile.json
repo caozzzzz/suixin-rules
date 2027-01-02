@@ -42,7 +42,13 @@
       "mtu": 1500,
       "stack": "mixed",
       "auto_route": true,
-      "strict_route": false
+      "strict_route": false,
+      "loopback_address": [
+        "10.7.0.1"
+      ],
+      "route_address": [
+        "10.7.0.1/32"
+      ]
     }
   ],
   "http_clients": [
